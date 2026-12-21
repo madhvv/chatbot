@@ -26,20 +26,23 @@ def bot(message):
 
     return answer
 
-
-
-
-def main():
-
-
+def chat(): 
+    history = ''  
+    chatcount = 0  
     while True:
         user_input = input("Ask something ( press q to quit ) : ")
         if user_input == 'q':
             print("THANKYOU FOR USING THE CHATBOT")
             break
-    
-        bot_answer = bot(user_input)
+
+        bot_answer = bot(f"CURRENT HISTORY ( is empty if new chat ) : -{history}, CURRENT USER QUERY : - {user_input}" )
         print(bot_answer)
+        chatcount+=1
+        history += f"chatcount {str(chatcount)} : {user_input},"
+
+def main():
+    chat()
+
 
 
 if __name__ == '__main__':
