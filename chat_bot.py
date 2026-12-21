@@ -30,9 +30,16 @@ def bot(message):
 
 
 def main():
-    user_input = input("Ask something")
-    bot_answer = bot(user_input)
-    print(bot_answer)
+
+
+    while True:
+        user_input = input("Ask something ( press q to quit ) : ")
+        if user_input == 'q':
+            print("THANKYOU FOR USING THE CHATBOT")
+            break
+    
+        bot_answer = bot(user_input)
+        print(bot_answer)
 
 
 if __name__ == '__main__':
