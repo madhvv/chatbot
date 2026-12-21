@@ -12,33 +12,38 @@ llm = OpenAI(
     base_url = 'https://api.groq.com/openai/v1'
 )
 
-def bot(message):
+messages = []
 
-    response = llm.chat.completions.create(
-        model='openai/gpt-oss-20b',
-        messages = [{
+def bot(message):
+    messages.append({
             'role': 'user',
             'content': message
-        }]
+        })
+    
+    response = llm.chat.completions.create(
+        model='openai/gpt-oss-20b',
+        messages = messages
     )
 
     answer = response.choices[0].message.content
 
+    messages.append({
+            'role': 'assistant',
+            'content': answer
+        })
+
     return answer
 
 def chat(): 
-    history = ''  
-    chatcount = 0  
     while True:
         user_input = input("Ask something ( press q to quit ) : ")
         if user_input == 'q':
             print("THANKYOU FOR USING THE CHATBOT")
             break
 
-        bot_answer = bot(f"CURRENT HISTORY ( is empty if new chat ) : -{history}, CURRENT USER QUERY : - {user_input}" )
+        bot_answer = bot(user_input)
         print(bot_answer)
-        chatcount+=1
-        history += f"chatcount {str(chatcount)} : {user_input},"
+
 
 def main():
     chat()
