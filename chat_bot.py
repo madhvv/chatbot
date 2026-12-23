@@ -1,7 +1,7 @@
 import dotenv
 import os
 from openai import OpenAI
-import tiktoken
+from transformers import AutoTokenizer
 
 
 dotenv.load_dotenv()
@@ -46,13 +46,13 @@ class ChatBot:
         self.input_tokens += response.usage.prompt_tokens
         self.output_tokens += response.usage.completion_tokens
 
-
-
-        return answer
+        return answer,self.messages
 
     
     def chat(self): 
-        encoding = tiktoken.get_encoding('cl100k_base')
+
+        encoding = AutoTokenizer.from_pretrained('openai/gpt-oss-20b')
+
         while True:
             user_input = input("Ask something ( press q to quit ) : ")
 
@@ -60,15 +60,32 @@ class ChatBot:
                 print("THANKYOU FOR USING THE CHATBOT")
                 break
 
-
             token_count = len(encoding.encode(user_input))
 
             if token_count>10:
                 print("Your prompt exceeded the limit , try a shorter one please ")
                 continue
                
-            bot_answer = self.bot(user_input)
+            bot_answer , messages = self.bot(user_input)
+
+
+
+            formatted = encoding.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=False
+            )
+            formatted_count = len(encoding.encode(formatted,add_special_tokens = False))
+
+
+            print("RAW TOKEN COUNT: - ",token_count)
+            print("FORMATTED PROMPT TOKENS",formatted_count)
+            print(repr(formatted))
+
             print(bot_answer)
+
+
+
 
     def report(self):
 
@@ -79,6 +96,7 @@ class ChatBot:
         print(f'Total Cost = {self.input_tokens*0.5+self.output_tokens*1}')
 
         print(f'Total consumed tokens : - {self.total_tokens}')
+        print(f'Total input token : - {self.input_tokens}')
         
 
 
