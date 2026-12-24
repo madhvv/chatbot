@@ -60,7 +60,6 @@ class ChatBot:
                 'content': response_text
             })
 
-        return self.messages  #returning messages for counting total tokens
 
     
     def chat(self): 
@@ -82,13 +81,16 @@ class ChatBot:
 
 
                
-            messages = self.bot(user_input)
+            self.bot(user_input)
 
-
+            current_user_prompt = [{
+                    'role': 'user',
+                    'content': user_input
+                }]
 
             #finding how much tokens are being used including the initial ugly header gpt adds
             formatted = encoding.apply_chat_template(
-                messages,
+                current_user_prompt,
                 tokenize=False,
                 add_generation_prompt=False
             )
@@ -96,7 +98,7 @@ class ChatBot:
 
 
             print("RAW TOKEN COUNT: - ",token_count)
-            print("FORMATTED PROMPT TOKENS",formatted_count)
+            print("CURENT TOTAL PROMPT TOKENS SPENT",formatted_count)
             print(repr(formatted))
 
 
@@ -114,6 +116,7 @@ class ChatBot:
 
         print(f'Total consumed tokens : - {self.total_tokens}')
         print(f'Total input token : - {self.input_tokens}')
+        print(f'Total output tokens :  - {self.output_tokens}' )
         
 
 
